@@ -1,108 +1,45 @@
-
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-import time
-
-driver = webdriver.Chrome()
-driver.get("https://www.saucedemo.com/")
-
-time.sleep(1)
-username = driver.find_element(By.ID, "user-name")
-username.send_keys("standard_user")
-time.sleep(1)
-password = driver.find_element(By.NAME, "password")
-password.send_keys("secret_sauce")
-time.sleep(1)
-login_btn = driver.find_element(By.CSS_SELECTOR, "input#login-button")
-login_btn.click()
-
-time.sleep(1)
-driver.quit()
-
-# Test two
-driver = webdriver.Chrome()
-driver.get("https://www.saucedemo.com/")
-
-time.sleep(1)
-username = driver.find_element(By.ID, "user-name")
-username.send_keys("locked_out_user")
-time.sleep(1)
-password = driver.find_element(By.NAME, "password")
-password.send_keys("secret_sauce")
-time.sleep(1)
-login_btn = driver.find_element(By.CSS_SELECTOR, "input#login-button")
-login_btn.click()
-
-time.sleep(1)
-driver.quit()
-#homework:  problem_user, performance_glitch_user, error_user,visual_user
-
-#problem_user
-driver = webdriver.Chrome()
-driver.get("https://www.saucedemo.com/")
-
-time.sleep(1)
-username = driver.find_element(By.ID, "user-name")
-username.send_keys("problem_user")
-time.sleep(1)
-password = driver.find_element(By.NAME, "password")
-password.send_keys("secret_sauce")
-time.sleep(1)
-login_btn = driver.find_element(By.CSS_SELECTOR, "input#login-button")
-login_btn.click()
-time.sleep(1)
-driver.quit()
-
-#performance_glitch_user
-driver = webdriver.Chrome()
-driver.get("https://www.saucedemo.com/")
-
-time.sleep(1)
-username = driver.find_element(By.ID, "user-name")
-username.send_keys("performance_glitch_user")
-time.sleep(1)
-password = driver.find_element(By.NAME, "password")
-password.send_keys("secret_sauce")
-time.sleep(1)
-login_btn = driver.find_element(By.CSS_SELECTOR, "input#login-button")
-login_btn.click()
-time.sleep(1)
-driver.quit()
+#1
+def multiply(a, b):
+    return a * b
+print(multiply(2, 3))
 
 
-#error_user
-driver = webdriver.Chrome()
-driver.get("https://www.saucedemo.com/")
+# 2
+class Calculator:
+    def add(self, a, b):
+        return a + b
 
-time.sleep(1)
-username = driver.find_element(By.ID, "user-name")
-username.send_keys("error_user")
-time.sleep(1)
-password = driver.find_element(By.NAME, "password")
-password.send_keys("secret_sauce")
-time.sleep(1)
-login_btn = driver.find_element(By.CSS_SELECTOR, "input#login-button")
-login_btn.click()
-time.sleep(1)
-driver.quit()
+    def subtract(self, a, b):
+        return a - b
 
+    def multiply(self, a, b):
+        return a * b
 
-#visual_user
-driver = webdriver.Chrome()
-driver.get("https://www.saucedemo.com/")
+    def divide(self, a, b):
+        if b == 0:
+            return "Ошибка: деление на ноль"
+        return a / b
 
-time.sleep(1)
-username = driver.find_element(By.ID, "user-name")
-username.send_keys("visual_user")
-time.sleep(1)
-password = driver.find_element(By.NAME, "password")
-password.send_keys("secret_sauce")
-time.sleep(1)
-login_btn = driver.find_element(By.CSS_SELECTOR, "input#login-button")
-login_btn.click()
-time.sleep(1)
-driver.quit()
+calc = Calculator()
+
+print("Сложение:", calc.add(1, 3))
+print("Вычитание:", calc.subtract(3, 5))
+print("Умножение:", calc.multiply(3, 5))
+print("Деление:", calc.divide(2, 2))
+print("Деление на ноль:", calc.divide(10, 0))
 
 
+# 3
+class User:
+    def __init__(self, name, email, my_wish):
+        self.name = name
+        self.email = email
+        self.my_wish = my_wish
 
+    def introduce(self):
 
+      return f"Привет, я {self.name}, моя почта {self.email} и у меня есть мечта {self.my_wish}"
+
+user1 = User("Адам", "adam@gmail.com", "стать программистом")
+
+print(user1.introduce())
